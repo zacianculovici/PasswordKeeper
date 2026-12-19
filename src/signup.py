@@ -9,6 +9,8 @@ from helperFiles.paths import resource_path
 class Signup(ctk.CTkToplevel):
     def __init__(self, parent=None, on_submit=None):
         super().__init__(parent)
+        self.deiconify()
+        self.lift()
         ctk.register_project_fonts(self, Path(__file__).resolve().parent / "assets" / "fonts")
         self.title("Sign Up")
         self.geometry("520x500")

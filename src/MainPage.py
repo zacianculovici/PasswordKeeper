@@ -29,7 +29,7 @@ builtins.print = custom_print
 print(f"========= Password Keeper: Running from: \"{__file__}\" =========")
 
 global debug_mode, show_loading_window, theme_names, orig_pack, orig_grid, orig_place
-debug_mode = "off"  # Set to minimal, medium, verbose, or off for different levels of debug output. Minimal will print only essential information, medium will print more detailed information, verbose will print everything, and off will disable debug output entirely.
+debug_mode = "verbose"  # Set to minimal, medium, verbose, or off for different levels of debug output. Minimal will print only essential information, medium will print more detailed information, verbose will print everything, and off will disable debug output entirely.
 show_loading_window = False  # Set to True to show the loading window, or False to disable it.
 
 # Get names without extensions for all files in the assets/themes folder
@@ -88,14 +88,19 @@ class MainWindow(ctk.CTk):
 
         self.all_category = True
 
-        # ====== Build the UI ======
+        self.after(0, self._startup)  # Schedule the startup method to run after initialization
+
+    def _startup(self):
+        self.withdraw()
         self.requestAccount()
         if not getattr(self, "data_manager", None):
             print("Data manager not initialized. Exiting application.")
             self.destroy()
+            return
         self.current_theme = self.data_manager.user_data.get("theme", "blue")
-        ctk.set_default_color_theme(str(resource_path("assets", "themes", self.current_theme + ".json")))  # Set default theme based on user preference
+        ctk.set_default_color_theme(str(resource_path("assets", "themes", self.current_theme + ".json")))
         self._build_ui()
+        self.deiconify()
         self.protocol("WM_DELETE_WINDOW", self.on_close)
 
     def _build_ui(self):
@@ -1389,8 +1394,6 @@ class MainWindow(ctk.CTk):
                 return False
             if debug_mode == "verbose":
                 print(f"User data loaded for {username}: {self.data_manager.user_data}")
-            if self.data_manager.start_maximised():
-                self.after(300, lambda: self.attributes('-zoomed', True) if sys.platform.startswith('linux') else self.state('zoomed'))
             if remember_username:
                 rememberUsername(self.current_user)
             return True
@@ -1420,8 +1423,6 @@ class MainWindow(ctk.CTk):
             self.data_manager = SecureDataManager(username, password, create=True)
             self.current_user = username
             self.signedin = True
-            if self.data_manager.start_maximised():
-                self.after(300, lambda: self.attributes('-zoomed', True) if sys.platform.startswith('linux') else self.state('zoomed'))
             if remember_username:
                 rememberUsername(self.current_user)
             return True
@@ -1986,4 +1987,4 @@ if __name__ == "__main__":
         if str(e) == "can't invoke \"destroy\" command: application has been destroyed":
             print("Application has been destroyed. Exiting gracefully.")
         else:
-            print(f"Error encountered: {e}")
+            traceback.print_exc()
