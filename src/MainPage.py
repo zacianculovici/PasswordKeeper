@@ -1,3 +1,5 @@
+import sys
+
 import customtkinter as ctk
 from PIL import Image
 import account
@@ -1388,7 +1390,7 @@ class MainWindow(ctk.CTk):
             if debug_mode == "verbose":
                 print(f"User data loaded for {username}: {self.data_manager.user_data}")
             if self.data_manager.start_maximised():
-                self.after(300, lambda: self.state('zoomed'))
+                self.after(300, lambda: self.attributes('-zoomed', True) if sys.platform.startswith('linux') else self.state('zoomed'))
             if remember_username:
                 rememberUsername(self.current_user)
             return True
@@ -1419,7 +1421,7 @@ class MainWindow(ctk.CTk):
             self.current_user = username
             self.signedin = True
             if self.data_manager.start_maximised():
-                self.after(300, lambda: self.state('zoomed'))
+                self.after(300, lambda: self.attributes('-zoomed', True) if sys.platform.startswith('linux') else self.state('zoomed'))
             if remember_username:
                 rememberUsername(self.current_user)
             return True
