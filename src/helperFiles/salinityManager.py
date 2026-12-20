@@ -10,6 +10,9 @@ def getSalt(file_path):
     return bytes.fromhex(salt_data.get(file_path, ""))
 
 def generateSalt(file_path):
+    if not os.path.exists(data_path(SALT_FILE_PATH)):
+        with open(data_path(SALT_FILE_PATH), 'w') as file:
+            json.dump({}, file)
     salt = os.urandom(16)
     with open(data_path(SALT_FILE_PATH), 'r') as file:
         salt_data = json.load(file)
