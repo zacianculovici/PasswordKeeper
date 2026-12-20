@@ -24,11 +24,11 @@ Download the official PasswordKeeper installer for your system:
 > [!WARNING]
 > PasswordKeeper has not been tested on MacOS or Linux so far, so please be aware that there may be some bugs or issues when running the application on these platforms. If you encounter any problems, please report them in the [Issues](https://github.com/zacianculovici/PasswordKeeper/issues) section.
 
-[![Windows Download](https://img.shields.io/badge/Download-Windows_Setup-blue?logo=windows)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.5-Windows-Setup.exe)
+[![Windows Download](https://img.shields.io/badge/Download-Windows_Setup-blue?logo=windows)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-Windows-Setup.exe)
 
-[![macOS Download](https://img.shields.io/badge/Download-macOS_DMG-lightgrey?logo=apple)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.5-macOS-x86_64.dmg)
+[![macOS Download](https://img.shields.io/badge/Download-macOS_DMG-lightgrey?logo=apple)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-macOS-x86_64.dmg)
 
-[![Linux x86_64 Download](https://shields.io)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.5-Linux-x86_64.tar.gz)
+[![Linux x86_64 Download](https://shields.io)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-Linux-x86_64.tar.gz)
 
 [![Linux ARM64 Download](https://shields.io)](https://github.com)
 
