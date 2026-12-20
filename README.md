@@ -28,9 +28,11 @@ Download the official PasswordKeeper installer for your system:
 
 [![macOS Download](https://img.shields.io/badge/Download-macOS_DMG-lightgrey?logo=apple)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-macOS-x86_64.dmg)
 
-[![Linux x86_64 Download](https://shields.io)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-Linux-x86_64.tar.gz)
+[![Linux x86_64 Download](https://img.shields.io/badge/Linux-x86__64-blue?logo=linux&logoColor=white
+)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-Linux-x86_64.tar.gz)
 
-[![Linux ARM64 Download](https://shields.io)](https://github.com)
+[![Linux ARM64 Download](https://img.shields.io/badge/Linux-ARM64-blue?logo=linux&logoColor=white
+)](https://github.com/zacianculovici/PasswordKeeper/releases/latest/download/PasswordKeeper-1.1.6-Linux-arm64.tar.gz)
 
 > [!NOTE]
 > If you get "Windows protected your PC: Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk." or "Security Certificate could not be verified" when running the windows installer, click "More info" and then "Run anyway". This is only because I have not paid for a code signing certificate, however the installer is perfectly safe to run.
